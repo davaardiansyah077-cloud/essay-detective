@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essay Detective: Misi Investigasi Esai</title>
+<meta name="description" content="Game interaktif untuk belajar menulis esai bertema ekonomi, keuangan, dan perpajakan. Selesaikan enam misi investigasi dan dapatkan kartu detektif esaimu.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#172B4D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Essay Detective: Misi Investigasi Esai">
+<meta property="og:description" content="Selesaikan enam misi investigasi untuk belajar menyusun esai ekonomi, keuangan, dan perpajakan dari topik hingga kesimpulan.">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23172B4D'/%3E%3Ccircle cx='27' cy='27' r='15' fill='none' stroke='%23F4C95D' stroke-width='6'/%3E%3Cpath d='M38 38L53 53' stroke='%23F4C95D' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<div class="app">
+
+<!-- ============ TITLE ============ -->
+
+<section id="s-title">
+  <div class="hero">
+    <div>
+      <h1>Essay Detective</h1>
+      <p>Pecahkan misteri ekonomi, keuangan, dan perpajakan lewat 6 misi investigasi. Kumpulkan petunjuk, periksa data, dan susun esai yang didukung bukti!</p>
+      <ul class="menu">
+        <li><b>1</b>Pilih isu ekonomi, keuangan, atau pajak</li>
+        <li><b>2</b>Periksa data ekonomi dan bedakan fakta dari opini</li>
+        <li><b>3</b>Bangun argumen dan rumuskan judul esai</li>
+        <li><b>4</b>Susun alur argumentasi esai</li>
+        <li><b>5</b>Temukan kesalahan dalam berkas bahasa</li>
+        <li><b>6</b>Tarik kesimpulan dan dapatkan kartu detektifmu</li>
+      </ul>
+      <button class="btn" id="b-start">Mulai investigasi</button>
+    </div>
+    <div class="plate"><div class="case-stamp">CASE FILE<br><b>NO. 006</b></div><canvas id="heroCv" width="300" height="300" aria-label="Ilustrasi detektif"></canvas></div>
+  </div>
+</section>
+
+<!-- ============ CREATE ============ -->
+
+<section id="s-create" class="hide">
+  <h2 style="font-size:34px;margin:6px 0 4px">Buat identitas detektifmu</h2>
+  <p class="mute" style="margin:0 0 8px">Avatar ini akan tercetak di kartu hasil investigasimu.</p>
+  <div class="create">
+    <div class="prev"><canvas id="pfp" width="480" height="480" aria-label="Pratinjau detektif"></canvas>
+      <button class="btn alt" id="rnd" style="margin-top:16px;width:100%">Acak penampilan</button></div>
+    <div>
+      <label class="field" for="nick">Nama panggilan</label>
+      <input type="text" id="nick" maxlength="16" placeholder="Misalnya: Dinda" autocomplete="off">
+      <div id="builder"></div>
+      <div class="row2"><button class="btn" id="b-go" disabled>Masuk ruang investigasi</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+
+<section id="s-game" class="hide">
+  <div class="hud"><canvas id="avaHud" width="104" height="104"></canvas>
+    <div><div class="nm" id="hudName"></div><small class="mute" id="hudStar">0 dari 6 misi</small></div>
+    <div class="prog" id="prog"></div><button class="snd" id="snd" aria-label="Suara">ON</button></div>
+  <div id="view"></div>
+</section>
+
+<!-- ============ LEVEL-SPECIFIC ============ -->
+
+
+<!-- ============ RESULT ============ -->
+
+<section id="s-result" class="hide">
+  <div class="res">
+    <img id="cardImg" alt="Kartu detektif esai">
+    <div>
+      <p class="mute" style="margin:0;font-weight:800">Kasus selesai! Identitasmu adalah</p>
+      <h2 id="rClass"></h2>
+      <p id="rRank" style="font-weight:800;margin:6px 0 0"></p>
+      <p id="rTag" class="mute" style="margin:4px 0 0"></p>
+      <div class="tip"><b id="rWeak"></b><div id="rTip"></div></div>
+      <div class="row2"><button class="btn" id="dl">Simpan kartu</button><button class="btn alt" id="again">Main lagi</button></div>
+      <div class="note mute" id="note">Di HP, kamu juga bisa tekan lama gambar kartunya untuk menyimpan.</div>
+    </div>
+  </div>
+</section>
+
+<noscript><p>Essay Detective adalah game belajar menulis esai untuk pemula. Aktifkan JavaScript di browsermu untuk bermain.</p></noscript>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="card" width="1080" height="1500" class="hide"></canvas>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
